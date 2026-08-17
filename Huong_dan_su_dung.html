@@ -1,0 +1,645 @@
+<title>Cẩm Nang YT2TT</title>
+<style>
+  :root {
+    --bg: #020617;
+    --surface: #0F172A;
+    --surface-2: #16213A;
+    --surface-3: #1C2942;
+    --border: #1E293B;
+    --border-soft: #16213A;
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-faint: #64748B;
+    --accent: #16A34A;
+    --accent-strong: #22C55E;
+    --accent-soft: rgba(22,163,74,0.14);
+    --accent-border: rgba(22,163,74,0.35);
+    --destructive: #EF4444;
+    --destructive-soft: rgba(239,68,68,0.12);
+    --destructive-border: rgba(239,68,68,0.32);
+    --amber: #F59E0B;
+    --amber-soft: rgba(245,158,11,0.12);
+    --amber-border: rgba(245,158,11,0.32);
+    --sans: -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "Cascadia Code", "Consolas", "SF Mono", Menlo, monospace;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent-soft); color: var(--accent-strong); }
+
+  a { color: var(--accent-strong); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent-strong); outline-offset: 2px; border-radius: 4px;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--sans); font-weight: 700; text-wrap: balance; color: #F8FAFC; }
+  code, .mono, td.num, .price { font-family: var(--mono); }
+
+  /* ── Shell layout ─────────────────────────────────────────── */
+  .shell { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 272px; flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    padding: 28px 18px 40px;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 4px 10px 20px; margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(155deg, var(--accent) 0%, #0D7A38 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+    box-shadow: 0 0 0 1px var(--accent-border);
+  }
+  .brand-text { line-height: 1.25; }
+  .brand-text .name { font-weight: 700; font-size: 13.5px; color: #F8FAFC; }
+  .brand-text .sub { font-size: 11px; color: var(--text-faint); }
+
+  .navgroup { margin-bottom: 22px; }
+  .navgroup-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-faint); padding: 0 10px; margin-bottom: 6px;
+  }
+  .navlink {
+    display: block; padding: 7px 10px; border-radius: 7px;
+    font-size: 13px; color: var(--text-muted); cursor: pointer;
+    border-left: 2px solid transparent;
+  }
+  .navlink:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+  .navlink.active { background: var(--accent-soft); color: var(--accent-strong); border-left-color: var(--accent); font-weight: 600; }
+
+  main { flex: 1; min-width: 0; display: flex; justify-content: center; }
+  .content { width: 100%; max-width: 760px; padding: 56px 40px 120px; }
+
+  /* ── Hero ─────────────────────────────────────────── */
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent-strong); background: var(--accent-soft);
+    border: 1px solid var(--accent-border); border-radius: 999px;
+    padding: 4px 12px; margin-bottom: 18px;
+  }
+  h1.hero-title { font-size: 34px; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.01em; }
+  .hero-lede { font-size: 16.5px; color: var(--text-muted); max-width: 62ch; margin: 0 0 28px; }
+
+  /* ── Sections ─────────────────────────────────────────── */
+  section.doc-section { padding-top: 64px; margin-top: -64px; }
+  section.doc-section:first-of-type { padding-top: 0; margin-top: 0; }
+  .section-kicker {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-faint); margin-bottom: 8px;
+  }
+  h2 { font-size: 23px; margin: 0 0 6px; padding-top: 8px; }
+  .section-intro { color: var(--text-muted); font-size: 14.5px; margin: 0 0 24px; max-width: 62ch; }
+  h3 { font-size: 17px; margin: 34px 0 10px; color: #F1F5F9; }
+  h3:first-of-type { margin-top: 24px; }
+  p { margin: 0 0 14px; color: var(--text); }
+  .content > section p, .content > section li { color: #CBD5E1; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  li::marker { color: var(--text-faint); }
+  hr.sep { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+  strong { color: #F8FAFC; font-weight: 650; }
+
+  code.k {
+    font-family: var(--mono); font-size: 0.87em; background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: 5px; padding: 1.5px 6px; color: #A7F3D0;
+  }
+
+  /* ── Cards / callouts ─────────────────────────────────────────── */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; margin: 0 0 18px;
+  }
+  .callout {
+    border-radius: var(--radius); padding: 14px 16px; margin: 0 0 18px;
+    display: flex; gap: 11px; font-size: 13.8px; line-height: 1.55;
+  }
+  .callout .ic { flex-shrink: 0; font-size: 15px; line-height: 1.5; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.warn { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #FDE9C4; }
+  .callout.warn strong { color: #FCD34D; }
+  .callout.tip { background: var(--accent-soft); border: 1px solid var(--accent-border); color: #D1FAE1; }
+  .callout.tip strong { color: var(--accent-strong); }
+  .callout.danger { background: var(--destructive-soft); border: 1px solid var(--destructive-border); color: #FECACA; }
+  .callout.danger strong { color: #FCA5A5; }
+
+  /* ── Step list ─────────────────────────────────────────── */
+  ol.steps { list-style: none; padding: 0; counter-reset: step; margin-bottom: 22px; }
+  ol.steps > li {
+    counter-increment: step; position: relative; padding: 2px 0 18px 40px; margin: 0;
+    border-left: 1px solid var(--border); margin-left: 15px;
+  }
+  ol.steps > li:last-child { border-left-color: transparent; padding-bottom: 2px; }
+  ol.steps > li::before {
+    content: counter(step); position: absolute; left: -15px; top: 0;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--accent-strong); font-family: var(--mono); font-weight: 700; font-size: 12.5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps > li > .step-title { font-weight: 650; color: #F8FAFC; margin-bottom: 3px; }
+
+  /* ── Feature blocks with method tabs ─────────────────────────────────────────── */
+  .method {
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 18px;
+  }
+  .method-head {
+    display: flex; align-items: center; gap: 8px; padding: 11px 16px;
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+    font-weight: 650; font-size: 13.5px; color: #F1F5F9;
+  }
+  .method-head .pill {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .pill.fast { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid var(--accent-border); }
+  .pill.fallback { background: var(--surface-3); color: var(--text-muted); border: 1px solid var(--border); }
+  .method-body { padding: 16px 18px; background: var(--surface); }
+  .method-body ol, .method-body ul { margin-bottom: 0; }
+  .method-body ol { padding-left: 20px; }
+  .method-body li { margin-bottom: 8px; }
+
+  /* ── Table ─────────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 20px; }
+  table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 13.8px; }
+  thead th {
+    text-align: left; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--text-faint); background: var(--surface-2); padding: 10px 16px;
+    border-bottom: 1px solid var(--border); font-weight: 700;
+  }
+  tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border-soft); color: var(--text); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.highlight td { background: var(--accent-soft); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .discount-badge {
+    display: inline-block; font-size: 11px; font-weight: 700; font-family: var(--mono);
+    color: var(--accent-strong); background: var(--accent-soft); border: 1px solid var(--accent-border);
+    border-radius: 999px; padding: 1px 8px;
+  }
+
+  /* ── Badge / dot (borrowed straight from the app's own vocabulary) ─────────────────────────────────────────── */
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 650; padding: 2px 9px; border-radius: 999px; }
+  .badge.b-accent { background: var(--accent-soft); color: var(--accent-strong); border: 1px solid var(--accent-border); }
+  .badge.b-amber { background: var(--amber-soft); color: #FCD34D; border: 1px solid var(--amber-border); }
+  .badge.b-muted { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .dot.accent { background: var(--accent-strong); }
+  .dot.amber { background: var(--amber); }
+  .dot.destructive { background: var(--destructive); }
+
+  /* ── FAQ ─────────────────────────────────────────── */
+  details.faq { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; background: var(--surface); }
+  details.faq summary {
+    cursor: pointer; padding: 14px 18px; font-weight: 620; color: #F1F5F9; font-size: 14px;
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+"; font-family: var(--mono); font-size: 18px; color: var(--text-faint); flex-shrink: 0;
+    transition: transform .15s ease;
+  }
+  details.faq[open] summary::after { transform: rotate(45deg); color: var(--accent-strong); }
+  details.faq .faq-a { padding: 0 18px 16px; color: var(--text-muted); font-size: 13.8px; line-height: 1.6; }
+  details.faq .faq-a p:last-child { margin-bottom: 0; }
+
+  /* ── Footer ─────────────────────────────────────────── */
+  .doc-footer {
+    margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border);
+    color: var(--text-faint); font-size: 12.5px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+
+  /* ── Mobile ─────────────────────────────────────────── */
+  .menu-btn { display: none; }
+  @media (max-width: 880px) {
+    .sidebar { position: fixed; z-index: 40; inset: 0 auto 0 0; transform: translateX(-100%); transition: transform .2s ease; box-shadow: 24px 0 40px rgba(0,0,0,0.4); }
+    .sidebar.open { transform: translateX(0); }
+    .content { padding: 84px 20px 100px; }
+    .menu-btn {
+      display: flex; position: fixed; top: 14px; left: 14px; z-index: 41;
+      width: 40px; height: 40px; border-radius: 9px; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--text); align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px;
+    }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 39; }
+    .backdrop.open { display: block; }
+    h1.hero-title { font-size: 27px; }
+  }
+</style>
+
+<div class="shell">
+  <button class="menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open'); document.querySelector('.backdrop').classList.toggle('open');" aria-label="Mở mục lục">☰</button>
+  <div class="backdrop" onclick="this.classList.remove('open'); document.querySelector('.sidebar').classList.remove('open');"></div>
+
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">🎬</div>
+      <div class="brand-text">
+        <div class="name">BIG2TOOL · YT2TT</div>
+        <div class="sub">Cẩm nang sử dụng</div>
+      </div>
+    </div>
+
+    <div class="navgroup">
+      <div class="navgroup-label">Tổng quan</div>
+      <a class="navlink" href="#gioi-thieu">Giới thiệu</a>
+      <a class="navlink" href="#bang-gia">Bảng giá</a>
+    </div>
+
+    <div class="navgroup">
+      <div class="navgroup-label">Triển khai</div>
+      <a class="navlink" href="#bat-dau">Bắt đầu nhanh</a>
+      <a class="navlink" href="#cau-hinh-toi-thieu">Cấu hình tối thiểu</a>
+    </div>
+
+    <div class="navgroup">
+      <div class="navgroup-label">Tính năng</div>
+      <a class="navlink" href="#gemini-cookie">Cookie Gemini</a>
+      <a class="navlink" href="#khai-bao-prompt">Khai báo Prompt</a>
+      <a class="navlink" href="#tai-khoan-tiktok">Tài khoản TikTok</a>
+      <a class="navlink" href="#websub">Nhận thông báo video</a>
+      <a class="navlink" href="#template-designer">Template Designer</a>
+      <a class="navlink" href="#project">Quản lý Project</a>
+      <a class="navlink" href="#dong-thoi">Giới hạn đồng thời</a>
+    </div>
+
+    <div class="navgroup">
+      <div class="navgroup-label">Hỗ trợ</div>
+      <a class="navlink" href="#su-co">Xử lý sự cố</a>
+      <a class="navlink" href="#faq">Câu hỏi thường gặp</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="content">
+
+      <div class="hero-eyebrow">Cẩm nang sử dụng</div>
+      <h1 class="hero-title">Tự động hoá reup YouTube → TikTok,<br>vận hành cả dàn tài khoản mà không cần ngồi edit tay.</h1>
+      <p class="hero-lede">Tài liệu này hướng dẫn từ cài đặt, kích hoạt, tới cấu hình từng tính năng — theo đúng thứ tự bạn sẽ thật sự làm khi bắt đầu dùng BIG2TOOL - YT2TT.</p>
+
+      <!-- ══════════════════════ GIỚI THIỆU ══════════════════════ -->
+      <section class="doc-section" id="gioi-thieu">
+        <div class="section-kicker">Tổng quan</div>
+        <h2>Giới thiệu</h2>
+        <p class="section-intro">Bài toán mà công cụ này giải quyết, và vì sao cách làm lại khác với reup thông thường.</p>
+
+        <h3>Vấn đề khi vận hành nhiều tài khoản TikTok</h3>
+        <ul>
+          <li>Một dàn vài chục tài khoản TikTok cần hàng chục đến hàng trăm video mới <strong>mỗi ngày</strong> — tự quay hoặc edit tay không thể scale theo kịp.</li>
+          <li>Đăng lại nguyên video từ nguồn khác (reup thuần) rất dễ bị TikTok đánh dấu nội dung trùng lặp — mất điều kiện <strong>bật kiếm tiền (BKT)</strong>, nặng hơn là bị hạn chế phân phối (shadowban).</li>
+          <li>Thuê người trực kênh nguồn, cắt clip, viết caption, đăng bài thủ công — tốn nhân lực, phản ứng chậm với video mới, khó mở rộng quy mô.</li>
+        </ul>
+
+        <h3>Cách BIG2TOOL - YT2TT giải quyết</h3>
+        <div class="card">
+          <p><strong>Tự động toàn trình, không cần người can thiệp giữa chừng:</strong> phát hiện video mới trên kênh YouTube đang theo dõi (gần như tức thời) → AI phân tích và cắt thành nhiều clip riêng, tự viết caption/hashtag → dựng lại theo template riêng (overlay, crop, phụ đề...) → tự động đăng lên TikTok.</p>
+          <p><strong>Nội dung đủ khác biệt để giữ điều kiện BKT:</strong> qua bước AI phân tích + dựng lại theo template — không phải upload nguyên bản — video đủ biến đổi so với nguồn, khác hẳn nguy cơ của cách reup thuần.</p>
+          <p style="margin-bottom:0"><strong>Một người vận hành cả dàn tài khoản:</strong> quản lý song song hàng chục kênh YouTube nguồn và hàng chục tài khoản TikTok, không cần tăng nhân sự theo số lượng tài khoản.</p>
+        </div>
+      </section>
+
+      <!-- ══════════════════════ BẢNG GIÁ ══════════════════════ -->
+      <section class="doc-section" id="bang-gia">
+        <div class="section-kicker">Tổng quan</div>
+        <h2>Bảng giá</h2>
+        <p class="section-intro">Tính theo thời hạn đăng ký — cam kết càng dài, giá mỗi tháng càng thấp.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Gói</th><th class="num">Giá / tháng</th><th class="num">Tổng thanh toán</th><th class="num">Ưu đãi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 tháng</td><td class="num price">200.000đ</td><td class="num price">200.000đ</td><td class="num">—</td></tr>
+              <tr><td>3 tháng</td><td class="num price">180.000đ</td><td class="num price">540.000đ</td><td class="num"><span class="discount-badge">−10%</span></td></tr>
+              <tr><td>6 tháng</td><td class="num price">170.000đ</td><td class="num price">1.020.000đ</td><td class="num"><span class="discount-badge">−15%</span></td></tr>
+              <tr class="highlight"><td>12 tháng</td><td class="num price">150.000đ</td><td class="num price">1.800.000đ</td><td class="num"><span class="discount-badge">−25%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <span class="ic">💳</span>
+          <p>1 license đăng ký hoạt động trên <strong>1 máy tại một thời điểm</strong>. Có thể đổi máy bất cứ lúc nào bằng cách kích hoạt lại đúng key trên máy mới — xem thêm ở mục <a href="#su-co">Xử lý sự cố</a>.</p>
+        </div>
+      </section>
+
+      <!-- ══════════════════════ BẮT ĐẦU NHANH ══════════════════════ -->
+      <section class="doc-section" id="bat-dau">
+        <div class="section-kicker">Triển khai</div>
+        <h2>Bắt đầu nhanh</h2>
+        <p class="section-intro">Yêu cầu hệ thống, cài đặt, và kích hoạt license — làm đúng 1 lần cho mỗi máy.</p>
+
+        <h3>Yêu cầu hệ thống</h3>
+        <ul>
+          <li><strong>Windows Server 2019 trở lên</strong>, hoặc <strong>Windows 10 trở lên</strong> nếu dùng máy tính thường.</li>
+          <li>Ổ đĩa còn trống tối thiểu <strong>~3GB</strong> sau khi giải nén.</li>
+          <li>Có kết nối internet.</li>
+        </ul>
+        <div class="callout danger">
+          <span class="ic">⛔</span>
+          <p><strong>Không dùng được trên Windows Server 2012 R2 trở về trước</strong> (hoặc Windows 7/8/8.1). Google đã ngừng cập nhật Chrome cho các hệ điều hành này từ đầu 2023 (dừng ở bản 109), trong khi ứng dụng cần Chrome bản mới để tự động đăng nhập Gemini và các thao tác trình duyệt khác — tính năng "Đăng nhập qua Chrome" sẽ báo lỗi trên hệ điều hành cũ.</p>
+        </div>
+
+        <h3>Cài đặt</h3>
+        <ol class="steps">
+          <li>
+            <div class="step-title">Giải nén vào đường dẫn ngắn</div>
+            Ví dụ <code class="k">C:\yt2tiktok\</code> — tránh đặt trong thư mục lồng nhiều cấp.
+          </li>
+          <li>
+            <div class="step-title">Chạy Setup.exe — một lần duy nhất</div>
+            Tự kiểm tra/cài Google Chrome nếu máy chưa có, tạo shortcut trên Desktop, rồi tự mở ứng dụng.
+          </li>
+          <li>
+            <div class="step-title">Dùng shortcut Desktop cho các lần sau</div>
+            Không cần tìm lại thư mục cài đặt mỗi lần mở.
+          </li>
+          <li>
+            <div class="step-title">Cần dừng hẳn ứng dụng?</div>
+            Chạy <code class="k">Kill.exe</code> — đóng toàn bộ tiến trình chạy nền (Gemini, dịch vụ ký TikTok...). Mở lại bằng shortcut Desktop như bình thường.
+          </li>
+        </ol>
+
+        <h3>Kích hoạt license</h3>
+        <p>Nhập license key khi được yêu cầu lúc mở ứng dụng lần đầu. Kích hoạt thành công, app tự khởi động lại — không cần thao tác gì thêm.</p>
+      </section>
+
+      <!-- ══════════════════════ CẤU HÌNH TỐI THIỂU ══════════════════════ -->
+      <section class="doc-section" id="cau-hinh-toi-thieu">
+        <div class="section-kicker">Triển khai</div>
+        <h2>Cấu hình tối thiểu</h2>
+        <p class="section-intro">6 bước cần làm trước khi ứng dụng thật sự tự động xử lý và đăng video. Thiếu bước nào, tab Hoạt động sẽ báo rõ lý do đang chờ ở đâu.</p>
+
+        <ol class="steps">
+          <li><div class="step-title">Kích hoạt license</div>Nhập key khi mở ứng dụng lần đầu.</li>
+          <li><div class="step-title">Lấy cookie Gemini</div>Tab Cấu hình → Gemini — xem chi tiết ở mục <a href="#gemini-cookie">Cookie Gemini</a>.</li>
+          <li><div class="step-title">Lấy cookie YouTube</div>Tab Cấu hình → YouTube — dán cookie từ DevTools, dùng để tải video nguồn.</li>
+          <li><div class="step-title">Thêm ít nhất 1 tài khoản TikTok</div>Xem chi tiết ở mục <a href="#tai-khoan-tiktok">Tài khoản TikTok</a>.</li>
+          <li><div class="step-title">Theo dõi ít nhất 1 kênh YouTube</div>Tab Kênh YouTube — dán URL kênh, và chọn cách nhận thông báo video mới ở mục <a href="#websub">Nhận thông báo video</a>.</li>
+          <li><div class="step-title">Tạo 1 project</div>Gắn kênh + tài khoản TikTok vừa thêm, chọn chế độ xử lý — xem mục <a href="#project">Quản lý Project</a>. Kênh chưa gắn project sẽ không tự đăng dù đã xử lý xong.</li>
+        </ol>
+      </section>
+
+      <!-- ══════════════════════ COOKIE GEMINI ══════════════════════ -->
+      <section class="doc-section" id="gemini-cookie">
+        <div class="section-kicker">Tính năng</div>
+        <h2>Cookie Gemini</h2>
+        <p class="section-intro">Ứng dụng dùng phiên đăng nhập Gemini (miễn phí, tài khoản Google cá nhân) để phân tích video — không tốn phí API.</p>
+
+        <div class="method">
+          <div class="method-head"><span class="pill fast">Nhanh</span> Đăng nhập qua Chrome</div>
+          <div class="method-body">
+            <p>Tab Cấu hình → Gemini → bấm <strong>"Đăng nhập qua Chrome"</strong> → cửa sổ Chrome thật mở ra → đăng nhập Google → đóng cửa sổ. Cookie tự được lưu.</p>
+          </div>
+        </div>
+
+        <div class="method">
+          <div class="method-head"><span class="pill fallback">Dự phòng</span> Nhập cURL thủ công</div>
+          <div class="method-body">
+            <p>Dùng khi Chrome trên máy quá cũ (xem <a href="#bat-dau">Yêu cầu hệ thống</a>) hoặc nút "Đăng nhập qua Chrome" báo lỗi.</p>
+            <ol>
+              <li>Trên <strong>một máy khác có Chrome mới</strong>, vào <code class="k">gemini.google.com</code>, đăng nhập.</li>
+              <li>Gửi thử 1 tin nhắn bất kỳ trong khung chat (bắt buộc — chưa gửi tin nhắn sẽ không có gì để copy).</li>
+              <li>Mở DevTools (F12) → tab Network → tìm request tên <code class="k">StreamGenerate</code>.</li>
+              <li>Chuột phải request đó → Copy → <strong>Copy as cURL (bash)</strong>.</li>
+              <li>Dán vào ô "Cách thủ công (nâng cao)" → bấm <strong>Import cURL</strong>.</li>
+            </ol>
+            <div class="callout warn" style="margin-top:14px;margin-bottom:0">
+              <span class="ic">⚠️</span>
+              <p>Một số bản Chrome mới không hiện dòng <code class="k">cookie:</code> trong tab Headers nữa — cookie thật vẫn được gửi, chỉ là hiển thị ở tab <strong>"Cookies"</strong> riêng của request (cạnh Headers/Preview/Response). Nếu Import cURL báo thiếu cookie, kiểm tra ở đó.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════ KHAI BÁO PROMPT ══════════════════════ -->
+      <section class="doc-section" id="khai-bao-prompt">
+        <div class="section-kicker">Tính năng</div>
+        <h2>Khai báo Prompt</h2>
+        <p class="section-intro">Prompt quyết định Gemini phân tích video nguồn và cắt clip theo phong cách nào.</p>
+
+        <p>Vào tab <strong>Prompt</strong> → <strong>"Prompt mới"</strong> để tạo, hoặc chọn 1 prompt có sẵn bên trái để sửa.</p>
+
+        <h3>Các trường cấu hình</h3>
+        <ul>
+          <li><strong>Mode</strong> — <code class="k">series</code> (phân tích video theo trình tự) hoặc <code class="k">highlight</code> (để Gemini tự "xem" và chọn đoạn nổi bật nhất).</li>
+          <li><strong>Độ dài clip tối thiểu / tối đa (giây)</strong> — giới hạn thời lượng mỗi clip được cắt ra.</li>
+          <li><strong>System prompt</strong> — phần nội dung sáng tạo: giọng văn, quy tắc cắt clip, ví dụ mẫu.</li>
+          <li><strong>Instruction</strong> — chỉ dẫn bổ sung, tách riêng khỏi System prompt.</li>
+        </ul>
+
+        <div class="callout tip">
+          <span class="ic">🔒</span>
+          <p>Mục <strong>"Định dạng Output"</strong> bị khoá, không chỉnh sửa được — đây là phần quyết định các field như <code class="k">{{part}}</code>, <code class="k">{{caption}}</code> mà Template Designer sẽ dùng để hiển thị. Sửa nhầm phần này sẽ làm template không đọc được dữ liệu clip.</p>
+        </div>
+      </section>
+
+      <!-- ══════════════════════ TÀI KHOẢN TIKTOK ══════════════════════ -->
+      <section class="doc-section" id="tai-khoan-tiktok">
+        <div class="section-kicker">Tính năng</div>
+        <h2>Tài khoản TikTok</h2>
+        <p class="section-intro">2 cách thêm tài khoản, tuỳ tài khoản có sẵn cookie hay chưa từng đăng nhập ở đâu.</p>
+
+        <div class="method">
+          <div class="method-head">Import cookie có sẵn</div>
+          <div class="method-body">
+            <p>Dán trực tiếp cookie đã có từ nguồn khác vào form import — dùng cho tài khoản đã có sẵn phiên đăng nhập hợp lệ.</p>
+          </div>
+        </div>
+
+        <div class="method">
+          <div class="method-head">Đăng nhập qua trình duyệt thật</div>
+          <div class="method-body">
+            <p>Bấm <strong>"Đăng nhập"</strong> cạnh tài khoản — hệ thống mở 1 cửa sổ trình duyệt thật, bạn tự hoàn tất đăng nhập TikTok, cookie được lấy tự động ngay khi xong.</p>
+            <p style="margin-bottom:0">Dành riêng cho tài khoản thuộc datacenter <strong>eu-ttp2 / alisg</strong> — nhóm tài khoản dễ bị hạn chế phân phối nếu đăng qua đường API thông thường. Hệ thống tự nhận diện và định tuyến đúng tài khoản nào cần đi qua đường trình duyệt, tài khoản khác vẫn dùng đường thường.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════ WEBSUB ══════════════════════ -->
+      <section class="doc-section" id="websub">
+        <div class="section-kicker">Tính năng</div>
+        <h2>Nhận thông báo video mới</h2>
+        <p class="section-intro">Cấu hình tại tab Cấu hình → "Nhận thông báo YouTube". Quyết định cách app biết có video mới trên kênh đang theo dõi.</p>
+
+        <div class="method">
+          <div class="method-head"><span class="badge b-muted">Mở port trên router</span></div>
+          <div class="method-body">
+            <p style="margin-bottom:0">Cần tự cấu hình port-forward trên router. Nếu IP mạng thay đổi, hệ thống tự phát hiện và đăng ký lại — không cần thao tác thủ công.</p>
+          </div>
+        </div>
+
+        <div class="method">
+          <div class="method-head"><span class="badge b-accent">Khuyên dùng</span> Cloudflare Tunnel</div>
+          <div class="method-body">
+            <p style="margin-bottom:0">Không cần đụng tới router — phù hợp với hầu hết trường hợp. URL tunnel đổi mỗi lần khởi động lại ứng dụng, hệ thống tự đăng ký lại (trong khoảng 30 giây) mà không cần can thiệp.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════ TEMPLATE DESIGNER ══════════════════════ -->
+      <section class="doc-section" id="template-designer">
+        <div class="section-kicker">Tính năng</div>
+        <h2>Template Designer</h2>
+        <p class="section-intro">Thiết kế giao diện video đầu ra: lớp video (crop/scale), chữ, hình overlay theo dòng thời gian riêng.</p>
+
+        <h3>Xem thử (Preview)</h3>
+        <p>Có 2 cách lấy khung hình để xem thử ngay trong lúc thiết kế:</p>
+        <ul>
+          <li>Chọn 1 <strong>task đã xử lý xong</strong> từ danh sách.</li>
+          <li>Hoặc bấm <strong>"Chọn video từ máy"</strong> — upload 1 video bất kỳ trên máy để xem thử ngay, không cần video đó đã qua bước phân tích.</li>
+        </ul>
+
+        <h3>Công cụ Crop</h3>
+        <ul>
+          <li>Mở popup riêng, hiển thị đúng khung hình thật của video (không phát video liên tục).</li>
+          <li>Kéo thanh trượt để chuyển sang khung hình khác — hữu ích vì khung hình đầu video có thể là màn hình đen.</li>
+          <li>Chọn tỷ lệ khung hình dựng sẵn hoặc tự tuỳ chỉnh.</li>
+          <li>Vùng video được <strong>giữ lại hiển thị sáng hơn</strong>, vùng bị cắt bỏ tối hơn — dễ quan sát khi chọn vùng.</li>
+        </ul>
+      </section>
+
+      <!-- ══════════════════════ PROJECT ══════════════════════ -->
+      <section class="doc-section" id="project">
+        <div class="section-kicker">Tính năng</div>
+        <h2>Quản lý Project</h2>
+        <p class="section-intro">Project là nơi gắn kênh YouTube nguồn với tài khoản TikTok đích, và quyết định video được xử lý theo cách nào.</p>
+
+        <p>Mỗi project gắn 1 hoặc nhiều kênh YouTube + 1 hoặc nhiều tài khoản TikTok. Lựa chọn quan trọng nhất lúc tạo project là <strong>chế độ xử lý</strong>:</p>
+
+        <div class="method">
+          <div class="method-head"><span class="badge b-accent">Mặc định</span> Chỉnh sửa đầy đủ</div>
+          <div class="method-body">
+            <p style="margin-bottom:0">Phân tích qua Gemini + dựng lại theo template — cần chọn Prompt/Template/Model áp dụng chung cho cả project. Phù hợp video dài cần cắt thành nhiều clip và dựng lại.</p>
+          </div>
+        </div>
+
+        <div class="method">
+          <div class="method-head"><span class="badge b-amber">Chỉ short</span> Đăng thẳng</div>
+          <div class="method-body">
+            <p>Video <strong>≤3 phút</strong> được tải về và đăng thẳng lên TikTok — bỏ qua hoàn toàn bước Gemini phân tích và dựng template. Video dài hơn 3 phút trên các kênh thuộc project này sẽ bị bỏ qua.</p>
+            <p style="margin-bottom:0">Có thể đặt sẵn tiêu đề mặc định (để trống = dùng tiêu đề gốc video YouTube) và hashtag mặc định cho mọi video đăng thẳng.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════ ĐỒNG THỜI ══════════════════════ -->
+      <section class="doc-section" id="dong-thoi">
+        <div class="section-kicker">Tính năng</div>
+        <h2>Giới hạn xử lý đồng thời</h2>
+        <p class="section-intro">Tab Cấu hình → "Đồng thời" — số luồng render và số lượt đăng TikTok chạy song song.</p>
+
+        <div class="callout warn">
+          <span class="ic">⚠️</span>
+          <p style="margin-bottom:0">Render song song &gt;1 làm <strong>mỗi video chậm hơn</strong> (tranh CPU/GPU) — chỉ tăng tốc tổng thể khi có nhiều video khác nhau tới cùng lúc, không tăng tốc 1 video nhiều clip. Nếu ưu tiên video đến trước đăng nhanh nhất, nên để 1.</p>
+        </div>
+
+        <p>Sau khi lưu, nút <strong>"Khởi động lại để áp dụng"</strong> chỉ xuất hiện khi giá trị vừa lưu thật sự khác giá trị đang chạy — bấm vào sẽ hiện hộp thoại xác nhận, cảnh báo rõ việc khởi động lại sẽ dừng ngay video đang render/đăng dở (tự động thử lại sau khi ứng dụng mở lại) và khởi động lại dịch vụ Gemini + dịch vụ ký TikTok.</p>
+      </section>
+
+      <!-- ══════════════════════ XỬ LÝ SỰ CỐ ══════════════════════ -->
+      <section class="doc-section" id="su-co">
+        <div class="section-kicker">Hỗ trợ</div>
+        <h2>Xử lý sự cố thường gặp</h2>
+
+        <h3>"Đăng nhập qua Chrome" báo lỗi</h3>
+        <p>Thường do máy dùng Windows/Chrome quá cũ (xem <a href="#bat-dau">Yêu cầu hệ thống</a>). Dùng cách <a href="#gemini-cookie">nhập cURL thủ công</a> thay thế.</p>
+
+        <h3>Import cURL báo thiếu cookie / xsrf_token</h3>
+        <ul>
+          <li>Kiểm tra đã copy đúng request <code class="k">StreamGenerate</code> — request này chỉ xuất hiện <strong>sau khi</strong> gửi 1 tin nhắn thật trong khung chat, không phải lúc chỉ mở trang.</li>
+          <li>Nếu tab Headers không hiện dòng <code class="k">cookie:</code>, kiểm tra tab <strong>"Cookies"</strong> riêng của request đó (xem thêm ở mục <a href="#gemini-cookie">Cookie Gemini</a>).</li>
+        </ul>
+
+        <h3>Ứng dụng báo "máy này đã bị thay thế"</h3>
+        <p>Hoàn toàn bình thường khi đổi máy — mỗi license chỉ cho phép 1 máy hoạt động tại một thời điểm. Nhập lại đúng license key trên máy đang dùng để giành lại quyền sử dụng, không cần thao tác gì ở máy cũ.</p>
+
+        <h3>Video xử lý xong nhưng không tự đăng</h3>
+        <p style="margin-bottom:0">Kiểm tra kênh nguồn của video đó đã được gắn vào <a href="#project">project</a> nào chưa — kênh chưa gắn project sẽ xử lý xong nhưng không bao giờ tự đăng.</p>
+      </section>
+
+      <!-- ══════════════════════ FAQ ══════════════════════ -->
+      <section class="doc-section" id="faq">
+        <div class="section-kicker">Hỗ trợ</div>
+        <h2>Câu hỏi thường gặp</h2>
+
+        <details class="faq">
+          <summary>Đổi máy có mất dữ liệu hay ảnh hưởng license không?</summary>
+          <div class="faq-a"><p>Không. License cho đổi máy hoàn toàn thoải mái — chỉ 1 máy hoạt động tại một thời điểm, kích hoạt lại trên máy mới là dùng được ngay.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Đổi giới hạn xử lý đồng thời có áp dụng ngay không?</summary>
+          <div class="faq-a"><p>Không tự động — cần bấm nút "Khởi động lại để áp dụng" xuất hiện sau khi lưu. Xem chi tiết ở mục <a href="#dong-thoi">Giới hạn xử lý đồng thời</a>.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Video reup qua công cụ này có bị TikTok đánh trùng lặp không?</summary>
+          <div class="faq-a"><p>Nhờ bước AI phân tích và dựng lại theo template (cắt clip, overlay, phụ đề riêng) thay vì đăng nguyên video gốc, nội dung đủ khác biệt so với nguồn — rủi ro thấp hơn hẳn cách reup thuần đăng nguyên video.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Bắt buộc phải mở port trên router không?</summary>
+          <div class="faq-a"><p>Không. Dùng chế độ Cloudflare Tunnel (tab Cấu hình → "Nhận thông báo YouTube") thay thế được hoàn toàn, không cần đụng tới router.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Tài khoản TikTok nào cần đăng nhập qua trình duyệt thay vì import cookie?</summary>
+          <div class="faq-a"><p>Chỉ tài khoản thuộc datacenter eu-ttp2/alisg — hệ thống tự nhận diện dựa trên cookie, không cần bạn tự phân loại trước.</p></div>
+        </details>
+      </section>
+
+      <div class="doc-footer">
+        <span>BIG2TOOL · YT2TT</span>
+        <span>Cẩm nang sử dụng</span>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  // Highlight muc luc dang xem khi cuon trang — giup dinh vi trong tai lieu dai.
+  (function () {
+    const links = Array.from(document.querySelectorAll('.navlink'));
+    const sections = links
+      .map(l => document.querySelector(l.getAttribute('href')))
+      .filter(Boolean);
+
+    function onScroll() {
+      let current = sections[0];
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top - 90 <= 0) current = sec;
+      }
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current.id));
+    }
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Dong sidebar tren mobile sau khi bam 1 muc.
+    links.forEach(l => l.addEventListener('click', () => {
+      document.querySelector('.sidebar').classList.remove('open');
+      document.querySelector('.backdrop').classList.remove('open');
+    }));
+  })();
+</script>
